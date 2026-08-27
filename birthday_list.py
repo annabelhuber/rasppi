@@ -10,7 +10,8 @@ def get_birthdays():
     "Meme": date(1945,8,11),
     "Emma": date(2001,11,26),
     "Boden": date(2003,7,3),
-    "Casanova": date(2008,9,14)
+    "Casanova": date(2008,9,14),
+    "Mila": date(2015, 11,10)
     }
 
     return birthdays

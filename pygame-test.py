@@ -38,14 +38,14 @@ def build_image(print_str):
     text_width1, text_height1 = textsize(print_str1, font=proportional(my_font))
     text_width2, text_height2 = textsize(print_str2, font=proportional(my_font))
     #get center coords
-    x1 = (64/2 - text_width1) // 2
-    y1 = (8/2 - text_height1) // 2
+    x1 = (64 - text_width1) // 2
+    y1 = (8 - text_height1) // 2
 
-    x2 = (64+64/2 - text_width2) // 2
-    y2 = (8/2 - text_height2) // 2
+    x2 = (64 - text_width2) // 2
+    y2 = 8+(8- text_height2) // 2
 
-    text(draw,(0,0), print_str1, fill="white", font=proportional(my_font))
-    text(draw,(0,8), print_str2, fill="white", font=proportional(my_font))
+    text(draw,(x1,y1), print_str1, fill="white", font=proportional(my_font))
+    text(draw,(x2,y2), print_str2, fill="white", font=proportional(my_font))
 
     return img
 
@@ -55,7 +55,7 @@ def map_to_chain(image):
     board1 = image.crop((0,0,32,8))
     raw.paste(board1, (0,0))
 
-    board2 - image.crop((32,0,64,8))
+    board2 = image.crop((32,0,64,8))
     raw.paste(board2, (32,0))
 
     board3 = image.crop((32,8,64,16)).rotate(180)
@@ -78,9 +78,7 @@ def simulate_image(print_str, scale=10):
  
     logical = build_image(print_str)
     device.display(logical)
- 
-    import time
-    time.sleep(10)
+
 
 def run_on_hardware(print_str, block_orientation=-90, blocks_arranged_in_reverse_order=False):
     from luma.led_matrix.device import max7219
@@ -95,9 +93,23 @@ def run_on_hardware(print_str, block_orientation=-90, blocks_arranged_in_reverse
         blocks_arranged_in_reverse_order=blocks_arranged_in_reverse_order,
     )
  
-    logical = build_logical_image(print_str)
-    raw = remap_to_chain(logical)
+    logical = build_image(print_str)
+    raw = map_to_chain(logical)
     device.display(raw)
+
+    try:
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        device.clear()
+
+def main():
+    print_str= dt.return_text()
+    run_on_hardware(print_str)
+
+
+if __name__ == "__main__":
+    main()
 
 
 # def main():
